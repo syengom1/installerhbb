@@ -7,7 +7,7 @@
 <style>
   :root{
     --red:#E40000; --red-dark:#B50000; --ink:#17181C; --ink-soft:#4A4B52;
-    --line:#E3E1DD; --paper:#FFFFFF; --bg:#F2F1EE; --ok:#0B8A3E; --warn:#B76E00;
+    --line:#E3E1DD; --paper:#FFFFFF; --bg:#F2F1EE; --ok:#0B8A3E; --warn:#B76E00; --gold:#C08A00;
     --mono:'SF Mono',ui-monospace,'Cascadia Mono','Roboto Mono',Consolas,monospace;
     --sans:-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
   }
@@ -15,18 +15,18 @@
   html,body{height:100%}
   body{font-family:var(--sans);background:var(--bg);color:var(--ink);font-size:16px;line-height:1.45}
 
-  /* ---------- header / punch clock ---------- */
   header{background:var(--ink);color:#fff;padding:14px 16px 12px;position:sticky;top:0;z-index:50}
   .brand{display:flex;align-items:center;gap:10px}
   .brand .dot{width:26px;height:26px;border-radius:50%;background:var(--red);flex:none;display:grid;place-items:center;font-weight:800;font-size:13px}
   .brand h1{font-size:15px;font-weight:700;letter-spacing:.04em}
   .brand small{display:block;font-weight:400;font-size:11px;color:#B9BAC1;letter-spacing:.12em;text-transform:uppercase}
+  .brand .who{margin-left:auto;text-align:right;font-size:11px;color:#B9BAC1;line-height:1.3}
+  .brand .who b{display:block;color:#fff;font-size:12px;font-weight:600}
   .clock{margin-top:10px;font-family:var(--mono);display:flex;justify-content:space-between;align-items:baseline;border-top:1px dashed #3A3B42;padding-top:8px}
   .clock .t{font-size:24px;font-weight:600;letter-spacing:.02em}
   .clock .d{font-size:12px;color:#B9BAC1;text-align:right}
   .clock .d b{display:block;color:#fff;font-weight:500}
 
-  /* ---------- tabs ---------- */
   nav{display:flex;background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:86px;z-index:40}
   nav button{flex:1;padding:12px 4px;background:none;border:none;font:inherit;font-size:13px;font-weight:600;color:var(--ink-soft);border-bottom:3px solid transparent;cursor:pointer;letter-spacing:.03em}
   nav button.on{color:var(--red);border-bottom-color:var(--red)}
@@ -35,7 +35,6 @@
   main{max-width:560px;margin:0 auto;padding:16px 14px 90px}
   .hidden{display:none!important}
 
-  /* ---------- docket card ---------- */
   .docket{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.04)}
   .docket + .docket{margin-top:14px}
   .docket>.head{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px dashed var(--line)}
@@ -45,20 +44,20 @@
   .docket .body{padding:14px 16px 16px}
 
   label{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);margin:14px 0 5px}
-  label:first-child{margin-top:0}
-  input[type=text],input[type=tel]{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:9px;font:inherit;background:#FCFBFA}
+  label.first,.body>label:first-child{margin-top:0}
+  input[type=text],input[type=tel],input[type=password],input[type=date],input[type=time]{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:9px;font:inherit;background:#FCFBFA;color:var(--ink)}
   input.mono{font-family:var(--mono);letter-spacing:.04em}
   input:focus{outline:2px solid var(--red);outline-offset:0;border-color:var(--red)}
   .row{display:flex;gap:10px}
   .row>div{flex:1}
+  .check{display:flex;align-items:center;gap:9px;margin-top:14px;font-size:13px;color:var(--ink-soft);cursor:pointer}
+  .check input{width:19px;height:19px;accent-color:var(--red)}
 
   .seg{display:flex;border:1.5px solid var(--line);border-radius:9px;overflow:hidden}
   .seg button{flex:1;padding:12px;background:#FCFBFA;border:none;font:inherit;font-weight:700;color:var(--ink-soft);cursor:pointer}
   .seg button.on{background:var(--red);color:#fff}
-
   .gpsbtn{margin-top:8px;background:none;border:1.5px dashed var(--line);border-radius:9px;width:100%;padding:9px;font:inherit;font-size:13px;color:var(--ink-soft);cursor:pointer}
 
-  /* ---------- photo grid ---------- */
   .shots{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .shot{border:1.5px dashed var(--line);border-radius:10px;min-height:112px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;background:#FCFBFA;overflow:hidden;text-align:center;padding:8px}
   .shot .ic{font-size:22px}
@@ -68,7 +67,6 @@
   .shot.filled{border-style:solid;border-color:var(--ok)}
   .shot .x{position:absolute;top:6px;right:6px;z-index:3;background:rgba(23,24,28,.82);color:#fff;border:none;border-radius:50%;width:24px;height:24px;font-size:13px;cursor:pointer}
 
-  /* ---------- speed test ---------- */
   .speedbox{text-align:center;padding:6px 0 2px}
   .speedval{font-family:var(--mono);font-size:44px;font-weight:700;line-height:1}
   .speedval small{font-size:14px;font-weight:500;color:var(--ink-soft)}
@@ -76,7 +74,6 @@
   .bar{height:6px;background:var(--bg);border-radius:3px;margin:12px 0;overflow:hidden}
   .bar i{display:block;height:100%;width:0;background:var(--red);transition:width .2s}
 
-  /* ---------- buttons ---------- */
   .btn{display:block;width:100%;padding:15px;border:none;border-radius:11px;font:inherit;font-size:16px;font-weight:700;cursor:pointer;letter-spacing:.02em}
   .btn.red{background:var(--red);color:#fff}
   .btn.red:active{background:var(--red-dark)}
@@ -84,15 +81,35 @@
   .btn.small{padding:10px;font-size:14px;border-radius:9px}
   .btn+.btn{margin-top:10px}
   .btn:disabled{opacity:.45;cursor:default}
-
+  .lockrow{display:flex;gap:8px;align-items:stretch}
+  .lockrow input{flex:1}
+  .lockrow input[readonly]{background:#EFEDEA;color:var(--ink-soft);font-weight:600}
+  .lockbtn{flex:none;padding:0 14px;border:1.5px solid var(--line);background:none;border-radius:9px;font:inherit;font-size:13px;font-weight:700;color:var(--red);cursor:pointer}
   .note{font-size:12px;color:var(--ink-soft);margin-top:10px;line-height:1.5}
   .note.warn{color:var(--warn)}
-  .note.err{color:var(--red)}
 
-  /* ---------- history ---------- */
+  .editbanner{background:#FFF4E5;border:1.5px solid #F0D9B5;border-radius:11px;padding:11px 14px;margin-bottom:14px;font-size:13px;display:flex;align-items:center;gap:10px}
+  .editbanner b{font-weight:700}
+  .editbanner button{margin-left:auto;background:none;border:none;font:inherit;font-size:13px;font-weight:700;color:var(--red);cursor:pointer;white-space:nowrap}
+
+  /* progress dashboard */
+  .prog{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}
+  .prog .month{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+  .ring{margin:8px auto 4px;display:block}
+  .ring .val{font-family:var(--mono);font-size:34px;font-weight:700;fill:var(--ink)}
+  .ring .cap{font-size:10px;fill:var(--ink-soft);letter-spacing:.1em}
+  .msg{font-size:15px;font-weight:600;line-height:1.4;margin-top:6px}
+  .msg.good{color:var(--ok)} .msg.push{color:var(--warn)} .msg.win{color:var(--gold)}
+  .sub2{font-size:13px;color:var(--ink-soft);margin-top:6px;line-height:1.5}
+  .pacebar{margin-top:14px;position:relative;height:10px;background:var(--bg);border-radius:5px;overflow:visible}
+  .pacebar i{display:block;height:100%;border-radius:5px;background:var(--red);transition:width .5s}
+  .pacebar .mark{position:absolute;top:-4px;width:2px;height:18px;background:var(--ink-soft)}
+  .pacelab{display:flex;justify-content:space-between;font-size:10px;color:var(--ink-soft);margin-top:7px;font-family:var(--mono)}
+
   .mgroup{margin:18px 0 8px;display:flex;justify-content:space-between;align-items:baseline}
   .mgroup h3{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
   .mgroup .c{font-family:var(--mono);font-size:12px;background:var(--ink);color:#fff;border-radius:10px;padding:2px 9px}
+  .mgroup .c.hit{background:var(--ok)} .mgroup .c.low{background:var(--warn)}
   .rec{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:9px;cursor:pointer}
   .rec .top{display:flex;justify-content:space-between;gap:8px}
   .rec .nm{font-weight:700;font-size:15px}
@@ -100,7 +117,6 @@
   .rec .sub{font-family:var(--mono);font-size:12px;color:var(--ink-soft);margin-top:4px;word-break:break-all}
   .empty{text-align:center;color:var(--ink-soft);padding:40px 20px;font-size:14px}
 
-  /* ---------- detail / stamp ---------- */
   .stamp{display:inline-block;font-family:var(--mono);font-weight:700;color:var(--ok);border:2.5px solid var(--ok);border-radius:8px;padding:3px 12px;letter-spacing:.25em;transform:rotate(-4deg);font-size:14px}
   .kv{font-family:var(--mono);font-size:13px;line-height:2;word-break:break-all}
   .kv b{color:var(--ink-soft);font-weight:500}
@@ -113,18 +129,81 @@
   .overlay{position:fixed;inset:0;background:rgba(23,24,28,.55);z-index:60;display:grid;place-items:end center}
   .sheet{background:var(--paper);width:100%;max-width:560px;max-height:88vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px 16px 26px}
   .sheet .grab{width:44px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 14px}
+
+  /* auth */
+  #authView{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:24px 18px;max-width:440px;margin:0 auto}
+  .authbrand{text-align:center;margin-bottom:22px}
+  .authbrand .dot{width:52px;height:52px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:800;font-size:26px;margin:0 auto 12px}
+  .authbrand h1{font-size:20px;font-weight:700}
+  .authbrand p{font-size:13px;color:var(--ink-soft);margin-top:4px}
+  .authswitch{text-align:center;margin-top:16px;font-size:14px;color:var(--ink-soft)}
+  .authswitch button{background:none;border:none;font:inherit;font-weight:700;color:var(--red);cursor:pointer}
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 
+<!-- ===================== AUTH ===================== -->
+<div id="authView">
+  <div class="authbrand">
+    <div class="dot">a</div>
+    <h1>HBB Install Logger</h1>
+    <p>Airtel Home Broadband · Field reporting</p>
+  </div>
+
+  <div class="docket" id="loginCard">
+    <div class="head"><h2>Sign in</h2></div>
+    <div class="body">
+      <label class="first" for="liUser">Username</label>
+      <input type="text" id="liUser" autocomplete="username" autocapitalize="none" placeholder="e.g. william.m">
+      <label for="liPw">Password</label>
+      <input type="password" id="liPw" autocomplete="current-password" placeholder="••••••••">
+      <button class="btn red" style="margin-top:18px" onclick="doLogin()">Sign in</button>
+      <p class="note" id="loginErr"></p>
+    </div>
+  </div>
+
+  <div class="docket hidden" id="signupCard">
+    <div class="head"><h2>Create installer account</h2></div>
+    <div class="body">
+      <label class="first" for="suName">Full name (as it appears on reports)</label>
+      <input type="text" id="suName" placeholder="e.g. William Munyithya Syengo">
+      <label for="suUser">Username</label>
+      <input type="text" id="suUser" autocapitalize="none" placeholder="e.g. william.m">
+      <label for="suPhone">Phone number (optional)</label>
+      <input type="tel" id="suPhone" class="mono" inputmode="numeric" placeholder="07…">
+      <div class="row">
+        <div>
+          <label for="suPw">Password</label>
+          <input type="password" id="suPw" autocomplete="new-password">
+        </div>
+        <div>
+          <label for="suPw2">Confirm</label>
+          <input type="password" id="suPw2" autocomplete="new-password">
+        </div>
+      </div>
+      <button class="btn red" style="margin-top:18px" onclick="doSignup()">Create account</button>
+      <p class="note" id="signupErr"></p>
+    </div>
+  </div>
+
+  <p class="authswitch" id="authSwitch">
+    <span id="switchTxt">New installer?</span>
+    <button onclick="toggleAuth()" id="switchBtn">Create an account</button>
+  </p>
+  <p class="note" style="text-align:center;margin-top:18px">Accounts and installs are stored on this phone. Each installer signs in to see only their own records.</p>
+</div>
+
+<!-- ===================== APP ===================== -->
+<div id="appView" class="hidden">
 <header>
   <div class="brand">
     <div class="dot">a</div>
     <div>
       <h1>HBB Install Logger</h1>
-      <small>Airtel Home Broadband · Field Docket</small>
+      <small>Airtel Home Broadband</small>
     </div>
+    <div class="who"><b id="whoName">—</b><span id="whoUser"></span></div>
   </div>
   <div class="clock">
     <div class="t" id="clockTime">--:--:--</div>
@@ -139,15 +218,17 @@
 </nav>
 
 <main>
-
-<!-- ================= NEW INSTALL ================= -->
 <section id="viewNew">
+  <div class="editbanner hidden" id="editBanner">
+    <span>✏️ <b>Editing</b> <span id="editWho"></span></span>
+    <button onclick="cancelEdit()">Cancel</button>
+  </div>
 
   <div class="docket">
     <div class="head"><span class="step">01</span><h2>Customer &amp; job details</h2></div>
     <div class="body">
-      <label for="fName">Customer name</label>
-      <input type="text" id="fName" placeholder="e.g. Violet Kimeu" autocomplete="off">
+      <label class="first" for="fName">Customer name</label>
+      <input type="text" id="fName" placeholder="e.g. Hezron Mutonyi" autocomplete="off">
 
       <label for="fImei">ODU IMEI</label>
       <input type="tel" id="fImei" class="mono" placeholder="15-digit IMEI" inputmode="numeric" maxlength="17">
@@ -170,16 +251,25 @@
       </div>
 
       <label for="fLoc">Location</label>
-      <input type="text" id="fLoc" placeholder="e.g. Changamwe" autocomplete="off">
+      <input type="text" id="fLoc" placeholder="e.g. Miritini" autocomplete="off">
       <button class="gpsbtn" type="button" onclick="grabGPS()" id="gpsBtn">📍 Attach GPS coordinates (optional)</button>
+
+      <label class="check" for="fBackdate">
+        <input type="checkbox" id="fBackdate" onchange="toggleBackdate()">
+        <span>This install happened on another day (log a skipped install)</span>
+      </label>
+      <div id="dateFields" class="row hidden" style="margin-top:10px">
+        <div><label class="first" for="fDate">Date</label><input type="date" id="fDate"></div>
+        <div><label class="first" for="fTime">Time</label><input type="time" id="fTime"></div>
+      </div>
     </div>
   </div>
 
   <div class="docket">
-    <div class="head"><span class="step">02</span><h2>Installation photos</h2><span class="hint" id="shotHint">0 / 5</span></div>
+    <div class="head"><span class="step">02</span><h2>Installation photos</h2><span class="hint" id="shotHint">0 / 6</span></div>
     <div class="body">
       <div class="shots" id="shotGrid"></div>
-      <p class="note">Tap a slot to take a photo or pick from gallery. Photos are compressed automatically so saving and sharing stays fast.</p>
+      <p class="note">Tap a slot to take a photo or pick from gallery. Start with the QR/barcode label on the side of the ODU box — hold steady and fill the frame so the codes stay readable in the PDF.</p>
     </div>
   </div>
 
@@ -192,45 +282,62 @@
         <div class="bar"><i id="spdBar"></i></div>
       </div>
       <button class="btn ghost small" type="button" id="spdBtn" onclick="runSpeedTest()">Run built-in speed test</button>
-      <p class="note" id="spdNote">Runs a real download test and drops a result card straight into the “Speed after install” photo slot. If your network or this app's sandbox blocks the test, take a screenshot in your speed test app (fast.com, Speedtest) and upload it to the slot instead.</p>
+      <p class="note" id="spdNote">Runs a real download test and drops a result card straight into the “Speed after install” photo slot. If your network blocks it, screenshot fast.com or the Speedtest app and upload it to that slot instead.</p>
     </div>
   </div>
 
   <div style="margin-top:16px">
     <button class="btn red" id="saveShareBtn" onclick="saveRecord(true)">✓ Save &amp; share PDF to WhatsApp</button>
-    <button class="btn ghost" onclick="saveRecord(false)">Save only</button>
-    <p class="note">Saving compiles everything into one PDF named after the customer (e.g. Hezron_Mutonyi.pdf): the report table on top, then all photos with labels. Your phone's share sheet opens with the PDF attached — pick your Airtel WhatsApp group and press send. WhatsApp doesn't allow websites to send into a group silently, so this one tap of yours is always the last step.</p>
+    <button class="btn ghost" id="saveOnlyBtn" onclick="saveRecord(false)">Save only</button>
+    <p class="note">Saving compiles one PDF named after the customer (e.g. Hezron_Mutonyi.pdf) — report table on top, then every photo labelled. Your share sheet opens with it attached; pick the Airtel group and send.</p>
   </div>
 </section>
 
-<!-- ================= RECORDS ================= -->
 <section id="viewHist" class="hidden">
-  <button class="btn ghost small" onclick="exportCSV()">⬇ Download all records (CSV for Excel)</button>
+  <div id="progWrap"></div>
+  <div class="row" style="margin-top:12px;gap:10px">
+    <div><button class="btn ghost small" onclick="startAddPast()">+ Add a skipped install</button></div>
+    <div><button class="btn ghost small" onclick="exportCSV()">⬇ CSV for Excel</button></div>
+  </div>
   <div id="histList"></div>
 </section>
 
-<!-- ================= SETTINGS ================= -->
 <section id="viewSet" class="hidden">
   <div class="docket">
     <div class="head"><h2>Installer profile</h2></div>
     <div class="body">
-      <label for="sInstaller">Installer name (appears on every report)</label>
-      <input type="text" id="sInstaller" value="William Munyithya Syengo">
+      <label class="first" for="sInstaller">Name on every report</label>
+      <div class="lockrow">
+        <input type="text" id="sInstaller" readonly>
+        <button type="button" class="lockbtn" id="nameEditBtn" onclick="toggleNameEdit()">Change</button>
+      </div>
+      <p class="note" id="nameNote">Taken from the account you are signed in with. Every report, PDF and WhatsApp message is signed <b id="nameEcho">—</b>. To file under a different installer, that installer signs in with their own account.</p>
       <label for="sGroup">WhatsApp group / supervisor number (optional)</label>
       <input type="tel" id="sGroup" class="mono" placeholder="e.g. 2547XXXXXXXX" inputmode="numeric">
-      <p class="note">If your phone's share sheet isn't available, the app falls back to opening WhatsApp directly with the report text pre-filled for this number, and you attach the photos in the chat.</p>
-      <button class="btn ghost small" style="margin-top:14px" onclick="saveSettings()">Save settings</button>
+      <button class="btn ghost small" style="margin-top:14px" onclick="saveSettings()">Save profile</button>
     </div>
   </div>
   <div class="docket">
-    <div class="head"><h2>About this tool</h2></div>
+    <div class="head"><h2>Monthly targets</h2></div>
     <div class="body">
-      <p class="note">Every saved install is stored in this phone's browser database and stays there across sessions — even offline. Records live on this device only, so don't clear the browser's site data, and use the CSV download as your backup. Time and date are stamped automatically the moment you save. The Records tab groups installs by month with running totals — the same numbers you report at month end.</p>
+      <div class="row">
+        <div><label class="first" for="sMin">Company minimum</label><input type="tel" id="sMin" class="mono" inputmode="numeric"></div>
+        <div><label class="first" for="sGoal">Full target</label><input type="tel" id="sGoal" class="mono" inputmode="numeric"></div>
+      </div>
+      <button class="btn ghost small" style="margin-top:14px" onclick="saveSettings()">Save targets</button>
+      <p class="note">Defaults are 30 minimum and 60 full target. The Records tab tracks your month against these.</p>
+    </div>
+  </div>
+  <div class="docket">
+    <div class="head"><h2>Account</h2></div>
+    <div class="body">
+      <p class="note" style="margin-top:0">Signed in as <b id="setWho"></b>. Records are saved on this phone under your account only.</p>
+      <button class="btn ghost small" style="margin-top:14px" onclick="doLogout()">Sign out</button>
     </div>
   </div>
 </section>
-
 </main>
+</div>
 
 <div id="detailOverlay" class="overlay hidden" onclick="if(event.target===this)closeDetail()">
   <div class="sheet" id="detailSheet"></div>
@@ -238,25 +345,24 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
-/* ===================== state ===================== */
+/* ===================== config ===================== */
 const SLOTS = [
-  {id:'odu',  name:'ODU position',        ic:'📡'},
-  {id:'idu',  name:'IDU position',        ic:'📶'},
-  {id:'gnet', name:'GNET readings',       ic:'📈'},
-  {id:'speed',name:'Speed after install', ic:'⚡'},
-  {id:'jcc',  name:'JCC report',          ic:'📋'},
+  {id:'qr',    name:'Box QR / barcode',    ic:'▦'},
+  {id:'odu',   name:'ODU position',        ic:'📡'},
+  {id:'idu',   name:'IDU position',        ic:'📶'},
+  {id:'gnet',  name:'GNET readings',       ic:'📈'},
+  {id:'speed', name:'Speed after install', ic:'⚡'},
+  {id:'jcc',   name:'JCC report',          ic:'📋'},
 ];
-let photos = {};              // slotId -> dataURL
-let plan = '15mbps';
-let gps = null;
-let speedResult = null;       // {mbps, ping, at}
-let settings = {installer:'William Munyithya Syengo', group:''};
-let memStore = {};            // fallback if IndexedDB unavailable
-let usingMem = false;
+const DEFAULTS = {min:30, goal:60};
 
+let photos = {}, plan = '15mbps', gps = null, speedResult = null;
+let editingId = null, editingTs = null, originalSlots = [];
+let user = null;                 // {username, name, phone, group, min, goal}
+let memStore = {}, usingMem = false;
 const $ = id => document.getElementById(id);
 
-/* ===================== storage wrapper (IndexedDB) ===================== */
+/* ===================== IndexedDB ===================== */
 let dbPromise = null;
 function openDB(){
   if(dbPromise) return dbPromise;
@@ -271,21 +377,18 @@ function openDB(){
 function idb(mode, fn){
   return openDB().then(db => new Promise((res, rej)=>{
     const tx = db.transaction('kv', mode);
-    const store = tx.objectStore('kv');
-    const out = fn(store);
+    const out = fn(tx.objectStore('kv'));
     tx.oncomplete = ()=> res(out && 'result' in out ? out.result : undefined);
     tx.onerror = ()=> rej(tx.error);
   }));
 }
 async function stGet(k){
   if(usingMem) return memStore[k] ?? null;
-  try{ const v = await idb('readonly', s=>s.get(k)); return v ?? null; }
-  catch(e){ return null; }
+  try{ const v = await idb('readonly', s=>s.get(k)); return v ?? null; }catch(e){ return null; }
 }
 async function stSet(k,v){
   if(usingMem){ memStore[k]=v; return true; }
-  try{ await idb('readwrite', s=>s.put(v,k)); return true; }
-  catch(e){ console.error('storage.set',e); return false; }
+  try{ await idb('readwrite', s=>s.put(v,k)); return true; }catch(e){ console.error(e); return false; }
 }
 async function stDel(k){
   if(usingMem){ delete memStore[k]; return; }
@@ -298,26 +401,87 @@ async function stList(prefix){
     return (keys||[]).filter(k=>String(k).startsWith(prefix));
   }catch(e){ return []; }
 }
-async function initStorage(){
-  if(!('indexedDB' in window)){
-    usingMem = true;
-    toast('This browser cannot store records — they will only last this session.');
-  }else{
-    try{ await openDB(); }
-    catch(e){
-      usingMem = true;
-      toast('Storage blocked (private/incognito mode?) — records will only last this session.');
-    }
-    if(navigator.storage && navigator.storage.persist){
-      navigator.storage.persist().catch(()=>{});
-    }
-  }
-  const s = await stGet('settings');
-  if(s){ try{ settings = JSON.parse(s); }catch(e){} }
-  $('sInstaller').value = settings.installer || 'William Munyithya Syengo';
-  $('sGroup').value = settings.group || '';
-  refreshCount();
+
+/* ===================== auth ===================== */
+function randSalt(){
+  const a = new Uint8Array(16);
+  (crypto.getRandomValues ? crypto : window.msCrypto).getRandomValues(a);
+  return Array.from(a).map(b=>b.toString(16).padStart(2,'0')).join('');
 }
+async function hashPw(pw, salt){
+  if(window.crypto && crypto.subtle){
+    const enc = new TextEncoder();
+    const key = await crypto.subtle.importKey('raw', enc.encode(pw), {name:'PBKDF2'}, false, ['deriveBits']);
+    const bits = await crypto.subtle.deriveBits(
+      {name:'PBKDF2', salt:enc.encode(salt), iterations:120000, hash:'SHA-256'}, key, 256);
+    return 'pbkdf2:'+btoa(String.fromCharCode(...new Uint8Array(bits)));
+  }
+  let h = 0; const s = salt+'|'+pw;
+  for(let i=0;i<s.length;i++){ h = ((h<<5)-h + s.charCodeAt(i))|0; }
+  return 'basic:'+h;
+}
+const uname = u => u.trim().toLowerCase().replace(/\s+/g,'.');
+
+function toggleAuth(){
+  const showSignup = $('loginCard').classList.contains('hidden') ? false : true;
+  $('loginCard').classList.toggle('hidden', showSignup);
+  $('signupCard').classList.toggle('hidden', !showSignup);
+  $('switchTxt').textContent = showSignup ? 'Already registered?' : 'New installer?';
+  $('switchBtn').textContent = showSignup ? 'Sign in instead' : 'Create an account';
+}
+async function doSignup(){
+  const name = $('suName').value.trim(), u = uname($('suUser').value),
+        pw = $('suPw').value, pw2 = $('suPw2').value, phone = $('suPhone').value.trim();
+  const err = $('signupErr'); err.className = 'note warn';
+  if(!name || !u || !pw){ err.textContent = 'Fill in your name, a username and a password.'; return; }
+  if(pw.length < 4){ err.textContent = 'Use at least 4 characters for the password.'; return; }
+  if(pw !== pw2){ err.textContent = 'The two passwords do not match.'; return; }
+  if(await stGet('user:'+u)){ err.textContent = 'That username is already taken on this phone.'; return; }
+  const salt = randSalt();
+  const rec = {username:u, name, phone, salt, hash: await hashPw(pw, salt),
+               group:'', min:DEFAULTS.min, goal:DEFAULTS.goal, created:new Date().toISOString()};
+  if(!await stSet('user:'+u, JSON.stringify(rec))){ err.textContent = 'Could not save the account on this device.'; return; }
+  err.textContent = '';
+  startSession(rec);
+}
+async function doLogin(){
+  const u = uname($('liUser').value), pw = $('liPw').value;
+  const err = $('loginErr'); err.className = 'note warn';
+  const raw = await stGet('user:'+u);
+  if(!raw){ err.textContent = 'No account with that username on this phone.'; return; }
+  const rec = JSON.parse(raw);
+  if(await hashPw(pw, rec.salt) !== rec.hash){ err.textContent = 'Wrong password — try again.'; return; }
+  err.textContent = '';
+  startSession(rec);
+}
+function startSession(rec){
+  user = rec;
+  try{ localStorage.setItem('hbb_session', rec.username); }catch(e){}
+  $('authView').classList.add('hidden');
+  $('appView').classList.remove('hidden');
+  $('sInstaller').readOnly = true;
+  $('nameEditBtn').textContent = 'Change';
+  paintIdentity();
+  $('sGroup').value = rec.group || '';
+  $('sMin').value = rec.min ?? DEFAULTS.min;
+  $('sGoal').value = rec.goal ?? DEFAULTS.goal;
+  ['liPw','suPw','suPw2'].forEach(i=>$(i).value='');
+  refreshCount();
+  showTab('new');
+}
+function doLogout(){
+  if(!confirm('Sign out? Your records stay saved on this phone.')) return;
+  try{ localStorage.removeItem('hbb_session'); }catch(e){}
+  user = null; photos = {}; cancelEdit();
+  $('appView').classList.add('hidden');
+  $('authView').classList.remove('hidden');
+  if($('signupCard').classList.contains('hidden') === false) toggleAuth();
+}
+const K = {
+  rec: id => 'rec:' + user.username + ':' + id,
+  img: (id,slot) => 'img:' + user.username + ':' + id + ':' + slot,
+  recPrefix: () => 'rec:' + user.username + ':',
+};
 
 /* ===================== clock ===================== */
 function tick(){
@@ -329,9 +493,6 @@ setInterval(tick, 1000); tick();
 
 /* ===================== tabs ===================== */
 function showTab(t){
-  ['New','Hist','Set'].forEach(x=>{
-    $('view'+x).classList.toggle('hidden', x.toLowerCase()!==t.slice(0,4).replace('new','new'));
-  });
   $('viewNew').classList.toggle('hidden', t!=='new');
   $('viewHist').classList.toggle('hidden', t!=='hist');
   $('viewSet').classList.toggle('hidden', t!=='set');
@@ -339,12 +500,26 @@ function showTab(t){
   $('tabHist').classList.toggle('on', t==='hist');
   $('tabSet').classList.toggle('on', t==='set');
   if(t==='hist') renderHistory();
+  if(t==='set' && user){
+    $('sInstaller').readOnly = true;
+    $('nameEditBtn').textContent = 'Change';
+    paintIdentity();
+  }
 }
 
-/* ===================== form bits ===================== */
+/* ===================== form ===================== */
 function setPlan(btn){
   plan = btn.dataset.plan;
   document.querySelectorAll('#planSeg button').forEach(b=>b.classList.toggle('on', b===btn));
+}
+function toggleBackdate(){
+  const on = $('fBackdate').checked;
+  $('dateFields').classList.toggle('hidden', !on);
+  if(on && !$('fDate').value){
+    const n = new Date();
+    $('fDate').value = n.toISOString().slice(0,10);
+    $('fTime').value = n.toTimeString().slice(0,5);
+  }
 }
 function grabGPS(){
   if(!navigator.geolocation){ toast('GPS not available on this device'); return; }
@@ -357,7 +532,7 @@ function grabGPS(){
 
 /* ===================== photos ===================== */
 function buildShots(){
-  const g = $('shotGrid'); g.innerHTML='';
+  const g = $('shotGrid'); g.innerHTML = '';
   SLOTS.forEach(s=>{
     const d = document.createElement('div');
     d.className = 'shot'; d.id = 'shot_'+s.id;
@@ -368,19 +543,19 @@ function buildShots(){
 }
 function pickPhoto(slotId){
   const inp = document.createElement('input');
-  inp.type='file'; inp.accept='image/*';
+  inp.type = 'file'; inp.accept = 'image/*';
   inp.onchange = async ()=>{
     if(!inp.files || !inp.files[0]) return;
     toast('Compressing photo…');
-    const data = await compressImage(inp.files[0]);
-    photos[slotId] = data;
-    paintShot(slotId);
+    const data = await compressImage(inp.files[0], slotId === 'qr');
+    if(data){ photos[slotId] = data; paintShot(slotId); }
   };
   inp.click();
 }
 function paintShot(slotId){
   const s = SLOTS.find(x=>x.id===slotId);
   const d = $('shot_'+slotId);
+  if(!d) return;
   if(photos[slotId]){
     d.classList.add('filled');
     d.innerHTML = '<img src="'+photos[slotId]+'" alt=""><span class="tag">'+s.name+'</span>'+
@@ -389,27 +564,29 @@ function paintShot(slotId){
     d.classList.remove('filled');
     d.innerHTML = '<span class="ic">'+s.ic+'</span><span class="nm">'+s.name+'</span>';
   }
-  const n = Object.keys(photos).length;
-  $('shotHint').textContent = n+' / 5';
+  $('shotHint').textContent = Object.keys(photos).length+' / '+SLOTS.length;
 }
 function removePhoto(id){ delete photos[id]; paintShot(id); }
 
-function compressImage(file){
+// QR/barcode photos keep more resolution and quality so codes stay scannable
+function compressImage(file, hiRes){
   return new Promise(res=>{
     const img = new Image();
     const url = URL.createObjectURL(file);
     img.onload = ()=>{
       let {width:w, height:h} = img;
-      const MAX = 1280;
-      if(Math.max(w,h) > MAX){ const k = MAX/Math.max(w,h); w=Math.round(w*k); h=Math.round(h*k); }
-      const c = document.createElement('canvas'); c.width=w; c.height=h;
-      c.getContext('2d').drawImage(img,0,0,w,h);
-      let q = 0.72, out = c.toDataURL('image/jpeg', q);
-      while(out.length > 700000 && q > 0.35){ q -= 0.1; out = c.toDataURL('image/jpeg', q); }
+      const MAX = hiRes ? 1800 : 1280;
+      if(Math.max(w,h) > MAX){ const k = MAX/Math.max(w,h); w = Math.round(w*k); h = Math.round(h*k); }
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      c.getContext('2d').drawImage(img, 0, 0, w, h);
+      let q = hiRes ? 0.88 : 0.72;
+      let out = c.toDataURL('image/jpeg', q);
+      const cap = hiRes ? 1400000 : 700000, floor = hiRes ? 0.6 : 0.35;
+      while(out.length > cap && q > floor){ q -= 0.08; out = c.toDataURL('image/jpeg', q); }
       URL.revokeObjectURL(url);
       res(out);
     };
-    img.onerror = ()=>{ URL.revokeObjectURL(url); res(null); };
+    img.onerror = ()=>{ URL.revokeObjectURL(url); toast('Could not read that image'); res(null); };
     img.src = url;
   });
 }
@@ -417,19 +594,16 @@ function compressImage(file){
 /* ===================== speed test ===================== */
 async function runSpeedTest(){
   const btn = $('spdBtn'); btn.disabled = true; btn.textContent = 'Testing…';
-  $('spdMeta').textContent = 'measuring latency…'; $('spdBar').style.width='5%';
+  $('spdMeta').textContent = 'measuring latency…'; $('spdBar').style.width = '5%';
   try{
-    // latency: 3 tiny requests
     let ping = null;
     try{
       const t0 = performance.now();
       await fetch('https://speed.cloudflare.com/__down?bytes=1&r='+Math.random(), {cache:'no-store'});
       ping = Math.round(performance.now()-t0);
     }catch(e){}
-    // download 12 MB with progress
     $('spdMeta').textContent = 'downloading test file…';
-    const BYTES = 12000000;
-    const t1 = performance.now();
+    const BYTES = 12000000, t1 = performance.now();
     const resp = await fetch('https://speed.cloudflare.com/__down?bytes='+BYTES+'&r='+Math.random(), {cache:'no-store'});
     if(!resp.ok || !resp.body) throw new Error('bad response');
     const reader = resp.body.getReader();
@@ -438,45 +612,42 @@ async function runSpeedTest(){
       const {done, value} = await reader.read();
       if(done) break;
       got += value.length;
-      const pct = Math.min(100, got/BYTES*100);
-      $('spdBar').style.width = pct+'%';
-      const secs = (performance.now()-t1)/1000;
-      $('spdNum').textContent = (got*8/secs/1e6).toFixed(1);
+      $('spdBar').style.width = Math.min(100, got/BYTES*100)+'%';
+      $('spdNum').textContent = (got*8/((performance.now()-t1)/1000)/1e6).toFixed(1);
     }
-    const secs = (performance.now()-t1)/1000;
-    const mbps = +(got*8/secs/1e6).toFixed(1);
+    const mbps = +(got*8/((performance.now()-t1)/1000)/1e6).toFixed(1);
     speedResult = {mbps, ping, at:new Date()};
     $('spdNum').textContent = mbps.toFixed(1);
     $('spdMeta').textContent = (ping!==null?('ping '+ping+' ms · '):'')+'measured '+speedResult.at.toLocaleTimeString('en-GB');
     photos['speed'] = makeSpeedCard(speedResult);
     paintShot('speed');
-    toast('Speed test done — result card added to photo slot');
+    toast('Speed test done — result card added');
   }catch(e){
     $('spdMeta').textContent = 'test blocked on this network';
-    $('spdNote').textContent = 'The built-in test could not reach the test server from here (some networks and app sandboxes block it). No problem: run fast.com or the Speedtest app on this phone, screenshot the result, and upload it to the “Speed after install” slot.';
+    $('spdNote').textContent = 'The built-in test could not reach the test server. Run fast.com or the Speedtest app, screenshot it, and upload to the “Speed after install” slot.';
     $('spdNote').className = 'note warn';
   }
   btn.disabled = false; btn.textContent = 'Run built-in speed test';
 }
 function makeSpeedCard(r){
-  const c = document.createElement('canvas'); c.width=800; c.height=500;
+  const c = document.createElement('canvas'); c.width = 800; c.height = 500;
   const x = c.getContext('2d');
-  x.fillStyle='#17181C'; x.fillRect(0,0,800,500);
-  x.fillStyle='#E40000'; x.fillRect(0,0,800,10);
-  x.fillStyle='#B9BAC1'; x.font='600 22px monospace';
+  x.fillStyle = '#17181C'; x.fillRect(0,0,800,500);
+  x.fillStyle = '#E40000'; x.fillRect(0,0,800,10);
+  x.fillStyle = '#B9BAC1'; x.font = '600 22px monospace';
   x.fillText('AIRTEL HBB · SPEED AFTER INSTALLATION', 40, 70);
-  x.fillStyle='#FFFFFF'; x.font='700 130px monospace';
+  x.fillStyle = '#FFFFFF'; x.font = '700 130px monospace';
   x.fillText(r.mbps.toFixed(1), 40, 240);
-  x.fillStyle='#E40000'; x.font='700 40px monospace';
-  x.fillText('Mbps ↓', 40, 300);
-  x.fillStyle='#B9BAC1'; x.font='400 26px monospace';
-  if(r.ping!==null) x.fillText('Latency: '+r.ping+' ms', 40, 370);
+  x.fillStyle = '#E40000'; x.font = '700 40px monospace';
+  x.fillText('Mbps', 40, 300);
+  x.fillStyle = '#B9BAC1'; x.font = '400 26px monospace';
+  if(r.ping !== null) x.fillText('Latency: '+r.ping+' ms', 40, 370);
   x.fillText(r.at.toLocaleDateString('en-GB')+'  '+r.at.toLocaleTimeString('en-GB'), 40, 410);
   x.fillText('Measured in-app (Cloudflare test)', 40, 450);
   return c.toDataURL('image/jpeg', 0.85);
 }
 
-/* ===================== save / share ===================== */
+/* ===================== report text ===================== */
 function reportText(rec){
   const d = new Date(rec.ts);
   let t = 'client name: '+rec.name+
@@ -493,56 +664,7 @@ function reportText(rec){
   return t;
 }
 
-async function saveRecord(share){
-  const name = $('fName').value.trim(), imei = $('fImei').value.trim(),
-        line = $('fLine').value.trim(), ticket = $('fTicket').value.trim(),
-        loc = $('fLoc').value.trim();
-  if(!name || !imei || !line || !ticket || !loc){
-    toast('Fill in customer name, IMEI, activated number, ticket and location first'); return;
-  }
-  if(!/^\d{14,17}$/.test(imei)){ toast('IMEI should be 15 digits — check it'); return; }
-
-  const btn = $('saveShareBtn'); btn.disabled = true;
-  const now = new Date();                       // timestamp via now()
-  const id = now.getTime().toString();
-  const rec = {
-    id, ts: now.toISOString(),
-    name, imei, line, ticket, location: loc, plan, gps,
-    installer: settings.installer || 'William Munyithya Syengo',
-    speed: speedResult ? {mbps: speedResult.mbps, ping: speedResult.ping} : null,
-    slots: Object.keys(photos),
-  };
-
-  let ok = await stSet('rec:'+id, JSON.stringify(rec));
-  for(const slot of Object.keys(photos)){
-    const w = await stSet('img:'+id+':'+slot, photos[slot]);
-    ok = ok && w;
-  }
-  if(!ok) toast('Warning: some data may not have saved — check Records tab');
-  else toast('Saved ✓ '+now.toLocaleTimeString('en-GB'));
-  refreshCount();
-
-  if(share) await shareRecord(rec, photos);
-
-  // reset form
-  photos = {}; speedResult = null; gps = null;
-  SLOTS.forEach(s=>paintShot(s.id));
-  ['fName','fImei','fLine','fTicket','fLoc'].forEach(i=>$(i).value='');
-  $('gpsBtn').textContent = '📍 Attach GPS coordinates (optional)';
-  $('spdNum').textContent='—'; $('spdMeta').textContent='not run yet'; $('spdBar').style.width='0';
-  btn.disabled = false;
-  window.scrollTo({top:0});
-}
-
-function dataURLtoFile(dataUrl, name){
-  const [meta, b64] = dataUrl.split(',');
-  const mime = meta.match(/:(.*?);/)[1];
-  const bin = atob(b64), arr = new Uint8Array(bin.length);
-  for(let i=0;i<bin.length;i++) arr[i]=bin.charCodeAt(i);
-  return new File([arr], name, {type:mime});
-}
-
-/* ===================== PDF compiler ===================== */
+/* ===================== PDF ===================== */
 function getImgDims(dataUrl){
   return new Promise(res=>{
     const im = new Image();
@@ -558,155 +680,226 @@ function pdfFilename(rec){
 async function buildPDF(rec, imgMap){
   const { jsPDF } = window.jspdf;
   const doc = new jsPDF({unit:'mm', format:'a4'});
-  const d = new Date(rec.ts);
-  const M = 14, PW = 210, CW = PW - M*2;      // margins, content width
-  const BOTTOM = 283;
+  const d = new Date(rec.ts), M = 14, PW = 210, CW = PW-M*2, BOTTOM = 283;
 
-  // header band
   doc.setFillColor(228,0,0); doc.rect(0,0,PW,24,'F');
-  doc.setTextColor(255,255,255);
-  doc.setFont('helvetica','bold'); doc.setFontSize(14);
+  doc.setTextColor(255,255,255); doc.setFont('helvetica','bold'); doc.setFontSize(14);
   doc.text('AIRTEL HOME BROADBAND', M, 10.5);
   doc.setFont('helvetica','normal'); doc.setFontSize(9);
   doc.text('INSTALLATION REPORT', M, 17);
-  doc.text(d.toLocaleDateString('en-GB') + '  ' + d.toLocaleTimeString('en-GB'), PW - M, 10.5, {align:'right'});
-  doc.text(rec.installer, PW - M, 17, {align:'right'});
+  doc.text(d.toLocaleDateString('en-GB')+'  '+d.toLocaleTimeString('en-GB'), PW-M, 10.5, {align:'right'});
+  doc.text(rec.installer, PW-M, 17, {align:'right'});
 
-  // two-column table
   const rows = [
     ['Client name', rec.name, false],
-    ['Location', rec.location + (rec.gps ? '  (GPS: ' + rec.gps + ')' : ''), false],
+    ['Location', rec.location + (rec.gps ? '  (GPS: '+rec.gps+')' : ''), false],
     ['Package', rec.plan, false],
     ['ODU IMEI', rec.imei, true],
     ['Activated line', rec.line, true],
     ['Status', 'done', false],
     ['Installer', rec.installer, false],
     ['Ticket', rec.ticket, true],
-    ['Date & time', d.toLocaleDateString('en-GB') + '  ' + d.toLocaleTimeString('en-GB'), true],
+    ['Date & time', d.toLocaleDateString('en-GB')+'  '+d.toLocaleTimeString('en-GB'), true],
   ];
-  if(rec.speed) rows.push(['Speed after install', rec.speed.mbps + ' Mbps', false]);
+  if(rec.speed) rows.push(['Speed after install', rec.speed.mbps+' Mbps', false]);
 
-  const LW = 58, VW = CW - LW;
+  const LW = 58, VW = CW-LW;
   let y = 32;
   doc.setDrawColor(190,190,190); doc.setLineWidth(0.25);
   rows.forEach(([label, value, mono])=>{
-    doc.setFont(mono ? 'courier' : 'helvetica', 'normal'); doc.setFontSize(10.5);
-    const lines = doc.splitTextToSize(String(value ?? ''), VW - 6);
-    const rh = Math.max(9, lines.length * 5 + 4.5);
+    doc.setFont(mono?'courier':'helvetica','normal'); doc.setFontSize(10.5);
+    const lines = doc.splitTextToSize(String(value ?? ''), VW-6);
+    const rh = Math.max(9, lines.length*5 + 4.5);
     doc.setFillColor(244,243,240);
     doc.rect(M, y, LW, rh, 'FD');
-    doc.rect(M + LW, y, VW, rh, 'D');
-    doc.setTextColor(90,90,95);
-    doc.setFont('helvetica','bold'); doc.setFontSize(9.5);
-    doc.text(label, M + 3, y + 6);
+    doc.rect(M+LW, y, VW, rh, 'D');
+    doc.setTextColor(90,90,95); doc.setFont('helvetica','bold'); doc.setFontSize(9.5);
+    doc.text(label, M+3, y+6);
     doc.setTextColor(23,24,28);
-    doc.setFont(mono ? 'courier' : 'helvetica', mono ? 'bold' : 'normal'); doc.setFontSize(10.5);
-    doc.text(lines, M + LW + 3, y + 6, {lineHeightFactor:1.35});
+    doc.setFont(mono?'courier':'helvetica', mono?'bold':'normal'); doc.setFontSize(10.5);
+    doc.text(lines, M+LW+3, y+6, {lineHeightFactor:1.35});
     y += rh;
   });
 
-  // status stamp
   doc.setTextColor(11,138,62); doc.setDrawColor(11,138,62); doc.setLineWidth(0.8);
   doc.setFont('courier','bold'); doc.setFontSize(13);
-  const sw = 30;
-  doc.roundedRect(PW - M - sw, y + 5, sw, 10, 1.5, 1.5, 'D');
-  doc.text('DONE', PW - M - sw/2, y + 11.7, {align:'center'});
+  doc.roundedRect(PW-M-30, y+5, 30, 10, 1.5, 1.5, 'D');
+  doc.text('DONE', PW-M-15, y+11.7, {align:'center'});
   y += 20;
 
-  // images
-  const slotsWithImg = SLOTS.filter(s=>imgMap[s.id]);
-  if(slotsWithImg.length){
+  const withImg = SLOTS.filter(s=>imgMap[s.id]);
+  if(withImg.length){
     doc.setTextColor(23,24,28); doc.setFont('helvetica','bold'); doc.setFontSize(12);
-    if(y + 10 > BOTTOM){ doc.addPage(); y = 16; }
+    if(y+10 > BOTTOM){ doc.addPage(); y = 16; }
     doc.text('Installation photos', M, y); y += 4;
-    for(const s of slotsWithImg){
+    for(const s of withImg){
       const url = imgMap[s.id];
       const dims = await getImgDims(url);
       if(!dims) continue;
-      const r = Math.min(CW / dims.w, 108 / dims.h);
-      const wmm = dims.w * r, hmm = dims.h * r;
-      if(y + 7 + hmm > BOTTOM){ doc.addPage(); y = 16; }
+      const maxH = s.id === 'qr' ? 130 : 108;      // QR label gets extra height
+      const r = Math.min(CW/dims.w, maxH/dims.h);
+      const wmm = dims.w*r, hmm = dims.h*r;
+      if(y+7+hmm > BOTTOM){ doc.addPage(); y = 16; }
       doc.setFont('helvetica','bold'); doc.setFontSize(10); doc.setTextColor(228,0,0);
-      doc.text(s.name.toUpperCase(), M, y + 5);
-      doc.addImage(url, 'JPEG', M, y + 8, wmm, hmm);
+      doc.text(s.name.toUpperCase(), M, y+5);
+      doc.addImage(url, 'JPEG', M, y+8, wmm, hmm);
       doc.setDrawColor(190,190,190); doc.setLineWidth(0.25);
-      doc.rect(M, y + 8, wmm, hmm, 'D');
-      y += 8 + hmm + 7;
+      doc.rect(M, y+8, wmm, hmm, 'D');
+      y += 8+hmm+7;
     }
   }
-
-  // page footers
   const pages = doc.getNumberOfPages();
-  for(let p = 1; p <= pages; p++){
+  for(let p=1; p<=pages; p++){
     doc.setPage(p);
     doc.setFont('helvetica','normal'); doc.setFontSize(8); doc.setTextColor(140,140,145);
-    doc.text(rec.name + ' · Ticket ' + rec.ticket + ' · page ' + p + '/' + pages, PW/2, 292, {align:'center'});
+    doc.text(rec.name+' · Ticket '+rec.ticket+' · page '+p+'/'+pages, PW/2, 292, {align:'center'});
   }
   return doc.output('blob');
 }
-
 async function makePdfFile(rec, imgMap){
-  if(!window.jspdf){
-    toast('PDF engine not loaded (offline?) — sharing text and photos instead');
-    return null;
-  }
+  if(!window.jspdf){ toast('PDF engine not loaded (offline?) — sharing photos instead'); return null; }
   try{
-    const blob = await buildPDF(rec, imgMap);
-    return new File([blob], pdfFilename(rec), {type:'application/pdf'});
-  }catch(e){
-    console.error('pdf', e);
-    toast('Could not build PDF — sharing text and photos instead');
-    return null;
-  }
+    return new File([await buildPDF(rec, imgMap)], pdfFilename(rec), {type:'application/pdf'});
+  }catch(e){ console.error(e); toast('Could not build PDF — sharing photos instead'); return null; }
+}
+function dataURLtoFile(dataUrl, name){
+  const [meta, b64] = dataUrl.split(',');
+  const mime = meta.match(/:(.*?);/)[1];
+  const bin = atob(b64), arr = new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++) arr[i] = bin.charCodeAt(i);
+  return new File([arr], name, {type:mime});
 }
 function downloadFile(file){
   const a = document.createElement('a');
   a.href = URL.createObjectURL(file);
-  a.download = file.name;
-  a.click();
+  a.download = file.name; a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href), 4000);
 }
-
 async function shareRecord(rec, imgMap){
   const text = reportText(rec);
-  toast('Compiling ' + pdfFilename(rec) + ' …');
+  toast('Compiling '+pdfFilename(rec)+' …');
   const pdf = await makePdfFile(rec, imgMap);
-
   if(pdf){
     if(navigator.canShare && navigator.canShare({files:[pdf]})){
-      try{
-        await navigator.share({title:'Installation report — ' + rec.name, text, files:[pdf]});
-        return;
-      }catch(e){ if(e.name === 'AbortError') return; }
+      try{ await navigator.share({title:'Installation report — '+rec.name, text, files:[pdf]}); return; }
+      catch(e){ if(e.name === 'AbortError') return; }
     }
-    // share sheet unavailable: download PDF + open WhatsApp with the text
     downloadFile(pdf);
     try{ await navigator.clipboard.writeText(text); }catch(e){}
-    const num = (settings.group || '').replace(/\D/g,'');
-    window.open('https://wa.me/' + (num ? num : '') + '?text=' + encodeURIComponent(text), '_blank');
-    toast(pdf.name + ' downloaded — attach it in WhatsApp');
+    const num = (user.group||'').replace(/\D/g,'');
+    window.open('https://wa.me/'+num+'?text='+encodeURIComponent(text), '_blank');
+    toast(pdf.name+' downloaded — attach it in WhatsApp');
     return;
   }
-
-  // no PDF engine: fall back to text + individual photos
-  const files = Object.entries(imgMap).map(([slot, url])=>dataURLtoFile(url, rec.ticket + '_' + slot + '.jpg'));
+  const files = Object.entries(imgMap).map(([slot,url])=>dataURLtoFile(url, rec.ticket+'_'+slot+'.jpg'));
   if(navigator.canShare && navigator.canShare({files})){
-    try{ await navigator.share({title:'Installation report — ' + rec.name, text, files}); return; }
+    try{ await navigator.share({title:'Installation report — '+rec.name, text, files}); return; }
     catch(e){ if(e.name === 'AbortError') return; }
   }
   try{ await navigator.clipboard.writeText(text); }catch(e){}
-  const num = (settings.group || '').replace(/\D/g,'');
-  window.open('https://wa.me/' + (num ? num : '') + '?text=' + encodeURIComponent(text), '_blank');
+  window.open('https://wa.me/'+(user.group||'').replace(/\D/g,'')+'?text='+encodeURIComponent(text), '_blank');
   toast('Report text copied — attach the photos in WhatsApp');
 }
 
-/* ===================== history ===================== */
+/* ===================== save / edit ===================== */
+function resolveTimestamp(){
+  if($('fBackdate').checked && $('fDate').value){
+    const t = $('fTime').value || '12:00';
+    const dt = new Date($('fDate').value+'T'+t);
+    if(!isNaN(dt)) return dt;
+  }
+  return editingId && editingTs ? new Date(editingTs) : new Date();
+}
+async function saveRecord(share){
+  const name = $('fName').value.trim(), imei = $('fImei').value.trim(),
+        line = $('fLine').value.trim(), ticket = $('fTicket').value.trim(),
+        loc = $('fLoc').value.trim();
+  if(!name || !imei || !line || !ticket || !loc){
+    toast('Fill in customer name, IMEI, activated number, ticket and location'); return;
+  }
+  if(!/^\d{14,17}$/.test(imei)){ toast('IMEI should be 15 digits — check it'); return; }
+
+  $('saveShareBtn').disabled = true; $('saveOnlyBtn').disabled = true;
+  const when = resolveTimestamp();
+  const id = editingId || Date.now().toString();
+  const rec = {
+    id, ts: when.toISOString(), name, imei, line, ticket, location: loc, plan, gps,
+    installer: user.name, username: user.username,
+    speed: speedResult ? {mbps:speedResult.mbps, ping:speedResult.ping} : null,
+    slots: Object.keys(photos),
+    edited: editingId ? new Date().toISOString() : null,
+  };
+
+  let ok = await stSet(K.rec(id), JSON.stringify(rec));
+  for(const slot of Object.keys(photos)) ok = (await stSet(K.img(id, slot), photos[slot])) && ok;
+  for(const old of originalSlots) if(!photos[old]) await stDel(K.img(id, old));
+
+  toast(ok ? (editingId ? 'Record updated ✓' : 'Saved ✓ '+when.toLocaleTimeString('en-GB'))
+           : 'Warning: some data may not have saved');
+  refreshCount();
+  const snapshot = {...photos};
+  if(share) await shareRecord(rec, snapshot);
+  clearForm();
+  $('saveShareBtn').disabled = false; $('saveOnlyBtn').disabled = false;
+  window.scrollTo({top:0});
+}
+function clearForm(){
+  photos = {}; speedResult = null; gps = null;
+  editingId = null; editingTs = null; originalSlots = [];
+  SLOTS.forEach(s=>paintShot(s.id));
+  ['fName','fImei','fLine','fTicket','fLoc','fDate','fTime'].forEach(i=>$(i).value='');
+  $('fBackdate').checked = false; $('dateFields').classList.add('hidden');
+  $('gpsBtn').textContent = '📍 Attach GPS coordinates (optional)';
+  $('spdNum').textContent = '—'; $('spdMeta').textContent = 'not run yet'; $('spdBar').style.width = '0';
+  $('editBanner').classList.add('hidden');
+  $('saveShareBtn').textContent = '✓ Save & share PDF to WhatsApp';
+  $('saveOnlyBtn').textContent = 'Save only';
+  document.querySelectorAll('#planSeg button').forEach(b=>b.classList.toggle('on', b.dataset.plan==='15mbps'));
+  plan = '15mbps';
+}
+function cancelEdit(){ clearForm(); }
+function startAddPast(){
+  clearForm(); showTab('new');
+  $('fBackdate').checked = true; toggleBackdate();
+  $('editBanner').classList.remove('hidden');
+  $('editWho').textContent = '— logging a past install, pick the date below';
+  toast('Enter the skipped install and set its date');
+}
+async function startEdit(id){
+  const raw = await stGet(K.rec(id));
+  if(!raw){ toast('Record not found'); return; }
+  const r = JSON.parse(raw);
+  clearForm();
+  editingId = id; editingTs = r.ts; originalSlots = r.slots || [];
+  $('fName').value = r.name; $('fImei').value = r.imei; $('fLine').value = r.line;
+  $('fTicket').value = r.ticket; $('fLoc').value = r.location;
+  gps = r.gps || null;
+  if(gps) $('gpsBtn').textContent = '📍 '+gps+' ✓';
+  plan = r.plan || '15mbps';
+  document.querySelectorAll('#planSeg button').forEach(b=>b.classList.toggle('on', b.dataset.plan===plan));
+  const d = new Date(r.ts);
+  $('fBackdate').checked = true; $('dateFields').classList.remove('hidden');
+  $('fDate').value = d.toISOString().slice(0,10);
+  $('fTime').value = d.toTimeString().slice(0,5);
+  if(r.speed){ speedResult = {mbps:r.speed.mbps, ping:r.speed.ping, at:d}; $('spdNum').textContent = r.speed.mbps; $('spdMeta').textContent = 'from saved record'; }
+  for(const slot of originalSlots){
+    const v = await stGet(K.img(id, slot));
+    if(v){ photos[slot] = v; paintShot(slot); }
+  }
+  $('editBanner').classList.remove('hidden');
+  $('editWho').textContent = r.name;
+  $('saveShareBtn').textContent = '✓ Update & share PDF';
+  $('saveOnlyBtn').textContent = 'Update record';
+  closeDetail(); showTab('new'); window.scrollTo({top:0});
+}
+
+/* ===================== history + targets ===================== */
 async function refreshCount(){
-  const keys = await stList('rec:');
-  $('recCount').textContent = keys.length;
+  if(!user) return;
+  $('recCount').textContent = (await stList(K.recPrefix())).length;
 }
 async function loadAllRecords(){
-  const keys = await stList('rec:');
+  const keys = await stList(K.recPrefix());
   const recs = [];
   for(const k of keys){
     const v = await stGet(k);
@@ -715,53 +908,119 @@ async function loadAllRecords(){
   recs.sort((a,b)=> b.ts.localeCompare(a.ts));
   return recs;
 }
+function monthKey(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'); }
+
+function targetPanel(recs){
+  const MIN = +(user.min || DEFAULTS.min), GOAL = +(user.goal || DEFAULTS.goal);
+  const now = new Date(), mk = monthKey(now);
+  const count = recs.filter(r=>monthKey(new Date(r.ts)) === mk).length;
+  const prevD = new Date(now.getFullYear(), now.getMonth()-1, 1);
+  const prev = recs.filter(r=>monthKey(new Date(r.ts)) === monthKey(prevD)).length;
+
+  const daysInMonth = new Date(now.getFullYear(), now.getMonth()+1, 0).getDate();
+  const day = now.getDate(), daysLeft = daysInMonth - day + 1;
+  const toMin = Math.max(0, MIN-count), toGoal = Math.max(0, GOAL-count);
+  const perDayMin = toMin ? (toMin/daysLeft) : 0, perDayGoal = toGoal ? (toGoal/daysLeft) : 0;
+  const rate = n => {
+    if(n <= 0) return '';
+    if(n >= 0.9) return (Math.round(n*10)/10).toFixed(1).replace(/\.0$/,'')+' a day';
+    const every = Math.round(1/n);
+    return every <= 1 ? '1 a day' : 'about one every '+every+' days';
+  };
+
+  let cls, msg, sub;
+  if(count >= GOAL){
+    cls = 'win';
+    msg = '🏆 '+count+' installs — full target smashed!';
+    sub = 'You are '+(count-GOAL)+' past the '+GOAL+' target with '+daysLeft+' day'+(daysLeft>1?'s':'')+' still on the clock. Outstanding month — every extra one is pure credit to your name.';
+  }else if(count >= MIN){
+    cls = 'good';
+    msg = '✅ Minimum secured — '+count+' done, '+toGoal+' to hit '+GOAL;
+    sub = 'The '+MIN+' minimum is safely behind you. Keep '+rate(perDayGoal)+' for the '+daysLeft+' day'+(daysLeft>1?'s':'')+' left and you finish on the full target.';
+  }else if(toMin === 1){
+    cls = 'good';
+    msg = 'Just 1 more to clear the '+MIN+' minimum';
+    sub = 'You are on '+count+' with '+daysLeft+' day'+(daysLeft>1?'s':'')+' left — one job today and the minimum is locked in. Then it is all upside toward '+GOAL+'.';
+  }else{
+    const pace = perDayMin;
+    cls = pace > 2.5 ? 'push' : 'good';
+    msg = count+' installs so far — '+toMin+' more to clear the '+MIN+' minimum';
+    sub = 'That is '+rate(pace)+' over the '+daysLeft+' day'+(daysLeft>1?'s':'')+' remaining'+
+      (pace <= 2 ? ' — a steady rhythm gets you there comfortably.' : ' — a real push, but front-load the easy sites and it is on.');
+  }
+  if(prev){
+    const diff = count - prev;
+    sub += diff >= 0 ? ' You are '+(diff===0?'level with':'+'+diff+' ahead of')+' last month.'
+                     : ' Last month you finished on '+prev+' — '+Math.abs(diff)+' ahead of where you are today.';
+  }
+
+  const pct = Math.min(100, count/GOAL*100), minPct = MIN/GOAL*100;
+  const R = 52, C = 2*Math.PI*R, dash = Math.min(1, count/GOAL)*C;
+  return '<div class="prog">'+
+    '<div class="month">'+now.toLocaleDateString('en-GB',{month:'long',year:'numeric'})+' · target '+MIN+' min / '+GOAL+' full</div>'+
+    '<svg class="ring" width="140" height="140" viewBox="0 0 140 140">'+
+      '<circle cx="70" cy="70" r="'+R+'" fill="none" stroke="#E3E1DD" stroke-width="12"/>'+
+      '<circle cx="70" cy="70" r="'+R+'" fill="none" stroke="'+(count>=GOAL?'#C08A00':count>=MIN?'#0B8A3E':'#E40000')+'" stroke-width="12" stroke-linecap="round" stroke-dasharray="'+dash+' '+C+'" transform="rotate(-90 70 70)"/>'+
+      '<text class="val" x="70" y="72" text-anchor="middle">'+count+'</text>'+
+      '<text class="cap" x="70" y="88" text-anchor="middle">OF '+GOAL+'</text>'+
+    '</svg>'+
+    '<div class="msg '+cls+'">'+esc(msg)+'</div>'+
+    '<div class="sub2">'+esc(sub)+'</div>'+
+    '<div class="pacebar"><i style="width:'+pct+'%"></i><span class="mark" style="left:'+minPct+'%"></span></div>'+
+    '<div class="pacelab"><span>0</span><span>min '+MIN+'</span><span>'+GOAL+'</span></div>'+
+  '</div>';
+}
+
 async function renderHistory(){
   const list = $('histList');
   list.innerHTML = '<p class="empty">Loading records…</p>';
   const recs = await loadAllRecords();
   refreshCount();
-  if(!recs.length){ list.innerHTML = '<p class="empty">No installs recorded yet.<br>Your first saved job will appear here, grouped by month with totals.</p>'; return; }
+  $('progWrap').innerHTML = targetPanel(recs);
+  if(!recs.length){
+    list.innerHTML = '<p class="empty">No installs recorded yet.<br>Your first saved job appears here, grouped by month.</p>';
+    return;
+  }
+  const MIN = +(user.min || DEFAULTS.min);
   const groups = {};
   recs.forEach(r=>{
-    const d = new Date(r.ts);
-    const k = d.toLocaleDateString('en-GB',{month:'long',year:'numeric'});
-    (groups[k] = groups[k]||[]).push(r);
+    const k = new Date(r.ts).toLocaleDateString('en-GB',{month:'long',year:'numeric'});
+    (groups[k] = groups[k] || []).push(r);
   });
   list.innerHTML = '';
   Object.entries(groups).forEach(([month, rs])=>{
-    const h = document.createElement('div'); h.className='mgroup';
-    h.innerHTML = '<h3>'+month+'</h3><span class="c">'+rs.length+' install'+(rs.length>1?'s':'')+'</span>';
+    const h = document.createElement('div'); h.className = 'mgroup';
+    const cls = rs.length >= MIN ? 'hit' : 'low';
+    h.innerHTML = '<h3>'+month+'</h3><span class="c '+cls+'">'+rs.length+' install'+(rs.length>1?'s':'')+'</span>';
     list.appendChild(h);
     rs.forEach(r=>{
       const d = new Date(r.ts);
-      const el = document.createElement('div'); el.className='rec';
+      const el = document.createElement('div'); el.className = 'rec';
       el.innerHTML = '<div class="top"><span class="nm">'+esc(r.name)+'</span>'+
         '<span class="dt">'+d.toLocaleDateString('en-GB')+' '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})+'</span></div>'+
-        '<div class="sub">'+esc(r.ticket)+' · '+esc(r.location)+' · '+esc(r.plan)+'</div>';
+        '<div class="sub">'+esc(r.ticket)+' · '+esc(r.location)+' · '+esc(r.plan)+
+        ((r.slots||[]).length ? ' · '+r.slots.length+'📷' : ' · no photos')+'</div>';
       el.onclick = ()=>openDetail(r.id);
       list.appendChild(el);
     });
   });
 }
-function esc(s){ return String(s??'').replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function esc(s){ return String(s ?? '').replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 
 async function openDetail(id){
-  const v = await stGet('rec:'+id);
+  const v = await stGet(K.rec(id));
   if(!v){ toast('Record not found'); return; }
-  const r = JSON.parse(v);
-  const d = new Date(r.ts);
-  const sheet = $('detailSheet');
-  let imgsHtml = '';
-  const imgMap = {};
+  const r = JSON.parse(v), d = new Date(r.ts);
+  let imgsHtml = '', imgMap = {};
   for(const slot of (r.slots||[])){
-    const iv = await stGet('img:'+id+':'+slot);
+    const iv = await stGet(K.img(id, slot));
     if(iv){
       imgMap[slot] = iv;
-      const s = SLOTS.find(x=>x.id===slot);
+      const s = SLOTS.find(x=>x.id===slot) || {name:slot};
       imgsHtml += '<figure><img src="'+iv+'" alt=""><figcaption>'+s.name+'</figcaption></figure>';
     }
   }
-  sheet.innerHTML =
+  $('detailSheet').innerHTML =
     '<div class="grab"></div>'+
     '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">'+
       '<h2 style="font-size:18px">'+esc(r.name)+'</h2><span class="stamp">DONE</span></div>'+
@@ -771,73 +1030,124 @@ async function openDetail(id){
       '<b>ODU IMEI:</b> '+esc(r.imei)+'<br>'+
       '<b>Activated line:</b> '+esc(r.line)+'<br>'+
       '<b>Ticket:</b> '+esc(r.ticket)+'<br>'+
-      '<b>Location:</b> '+esc(r.location)+(r.gps?' ('+esc(r.gps)+')':'')+'<br>'+
-      (r.speed?'<b>Speed:</b> '+r.speed.mbps+' Mbps<br>':'')+
+      '<b>Location:</b> '+esc(r.location)+(r.gps ? ' ('+esc(r.gps)+')' : '')+'<br>'+
+      (r.speed ? '<b>Speed:</b> '+r.speed.mbps+' Mbps<br>' : '')+
       '<b>Installer:</b> '+esc(r.installer)+
+      (r.edited ? '<br><b>Edited:</b> '+new Date(r.edited).toLocaleDateString('en-GB') : '')+
     '</div>'+
-    (imgsHtml?'<div class="thumbs">'+imgsHtml+'</div>':'')+
+    (imgsHtml ? '<div class="thumbs">'+imgsHtml+'</div>' : '<p class="note">No photos on this record — tap Edit to add them.</p>')+
     '<div style="margin-top:16px">'+
-      '<button class="btn red small" id="reshareBtn">Share PDF to WhatsApp</button>'+
+      '<button class="btn red small" id="editBtn">✏️ Edit this record</button>'+
+      '<button class="btn ghost small" id="reshareBtn">Share PDF to WhatsApp</button>'+
       '<button class="btn ghost small" id="dlPdfBtn">Download PDF only</button>'+
-      '<button class="btn ghost small" id="delBtn">Delete this record</button>'+
+      '<button class="btn ghost small" id="delBtn">Delete record</button>'+
     '</div>';
+  $('editBtn').onclick = ()=>startEdit(id);
   $('reshareBtn').onclick = ()=>shareRecord(r, imgMap);
   $('dlPdfBtn').onclick = async ()=>{
-    toast('Compiling ' + pdfFilename(r) + ' …');
+    toast('Compiling '+pdfFilename(r)+' …');
     const pdf = await makePdfFile(r, imgMap);
-    if(pdf){ downloadFile(pdf); toast(pdf.name + ' downloaded'); }
+    if(pdf){ downloadFile(pdf); toast(pdf.name+' downloaded'); }
   };
   $('delBtn').onclick = async ()=>{
     if(!confirm('Delete this install record permanently?')) return;
-    await stDel('rec:'+id);
-    for(const slot of (r.slots||[])) await stDel('img:'+id+':'+slot);
+    await stDel(K.rec(id));
+    for(const slot of (r.slots||[])) await stDel(K.img(id, slot));
     closeDetail(); renderHistory(); toast('Record deleted');
   };
   $('detailOverlay').classList.remove('hidden');
 }
 function closeDetail(){ $('detailOverlay').classList.add('hidden'); }
 
-/* ===================== CSV export ===================== */
+/* ===================== CSV ===================== */
 async function exportCSV(){
   const recs = await loadAllRecords();
   if(!recs.length){ toast('No records to export yet'); return; }
-  const q = s => '"'+String(s??'').replace(/"/g,'""')+'"';
-  let csv = 'Customer Name,Activated Line,ODU IMEI,Ticket Number,Plan,Location,Date,Time,Speed (Mbps),Installer\n';
+  const q = s => '"'+String(s ?? '').replace(/"/g,'""')+'"';
+  let csv = 'Customer Name,Activated Line,ODU IMEI,Ticket Number,Plan,Location,Date,Time,Speed (Mbps),Photos,Installer\n';
   recs.slice().reverse().forEach(r=>{
     const d = new Date(r.ts);
     csv += [q(r.name),q(r.line),q(r.imei),q(r.ticket),q(r.plan),q(r.location),
       q(d.toLocaleDateString('en-GB')),q(d.toLocaleTimeString('en-GB')),
-      q(r.speed?r.speed.mbps:''),q(r.installer)].join(',')+'\n';
+      q(r.speed?r.speed.mbps:''),q((r.slots||[]).length),q(r.installer)].join(',')+'\n';
   });
   const blob = new Blob([csv], {type:'text/csv'});
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = 'installations_'+new Date().toISOString().slice(0,10)+'.csv';
-  a.click();
-  URL.revokeObjectURL(a.href);
+  a.download = 'installs_'+user.username+'_'+new Date().toISOString().slice(0,10)+'.csv';
+  a.click(); URL.revokeObjectURL(a.href);
 }
 
 /* ===================== settings ===================== */
+function toggleNameEdit(){
+  const inp = $('sInstaller'), btn = $('nameEditBtn');
+  if(inp.readOnly){
+    inp.readOnly = false; inp.focus(); inp.select();
+    btn.textContent = 'Save';
+  }else{
+    saveProfileName();
+  }
+}
+async function saveProfileName(){
+  const v = $('sInstaller').value.trim();
+  if(!v){ toast('Name cannot be blank'); $('sInstaller').value = user.name; }
+  else{
+    user.name = v;
+    await stSet('user:'+user.username, JSON.stringify(user));
+    toast('Report name updated ✓');
+  }
+  $('sInstaller').readOnly = true;
+  $('nameEditBtn').textContent = 'Change';
+  paintIdentity();
+}
+function paintIdentity(){
+  $('whoName').textContent = user.name;
+  $('whoUser').textContent = '@'+user.username;
+  $('setWho').textContent = user.name+' (@'+user.username+')';
+  $('sInstaller').value = user.name;
+  $('nameEcho').textContent = user.name;
+}
 async function saveSettings(){
-  settings.installer = $('sInstaller').value.trim() || 'William Munyithya Syengo';
-  settings.group = $('sGroup').value.trim();
-  const ok = await stSet('settings', JSON.stringify(settings));
-  toast(ok ? 'Settings saved ✓' : 'Could not save settings');
+  if(!$('sInstaller').readOnly) await saveProfileName();
+  user.group = $('sGroup').value.trim();
+  user.min = Math.max(1, parseInt($('sMin').value,10) || DEFAULTS.min);
+  user.goal = Math.max(user.min, parseInt($('sGoal').value,10) || DEFAULTS.goal);
+  $('sMin').value = user.min; $('sGoal').value = user.goal;
+  const ok = await stSet('user:'+user.username, JSON.stringify(user));
+  paintIdentity();
+  toast(ok ? 'Saved ✓' : 'Could not save');
 }
 
 /* ===================== toast ===================== */
 let toastTimer = null;
 function toast(msg){
   document.querySelectorAll('.toast').forEach(t=>t.remove());
-  const t = document.createElement('div'); t.className='toast'; t.textContent = msg;
+  const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg;
   document.body.appendChild(t);
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(()=>t.remove(), 3200);
+  toastTimer = setTimeout(()=>t.remove(), 3400);
 }
 
 /* ===================== boot ===================== */
-buildShots();
-initStorage();
+(async function boot(){
+  buildShots();
+  if(!('indexedDB' in window)){
+    usingMem = true;
+    toast('This browser cannot store data — records will only last this session.');
+  }else{
+    try{ await openDB(); }
+    catch(e){ usingMem = true; toast('Storage blocked (private mode?) — records will not persist.'); }
+    if(navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(()=>{});
+  }
+  let session = null;
+  try{ session = localStorage.getItem('hbb_session'); }catch(e){}
+  if(session){
+    const raw = await stGet('user:'+session);
+    if(raw){ startSession(JSON.parse(raw)); return; }
+  }
+  const anyUser = (await stList('user:')).length;
+  if(!anyUser) toggleAuth();   // first run on this phone → show signup
+})();
 </script>
 </body>
 </html>
